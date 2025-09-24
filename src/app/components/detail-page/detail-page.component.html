@@ -1,0 +1,37 @@
+<div class="container my-5">
+  <div class="card shadow-lg p-3 mb-5 bg-body rounded">
+    <button (click)="goBack()" class="back-button" aria-label="Go back">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+    <div *ngIf="loading" class="d-flex justify-content-center align-items-center vh-30">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+    <div *ngIf="!loading && pet" class="row g-0">
+      <div class="col-md-4 d-flex justify-content-center align-items-center p-3">
+        <img [src]="pet.photo_url"
+             [alt]="pet.name"
+             (error)="onImageError($event)"
+             class="img-fluid rounded pet-image">
+      </div>
+
+      <div class="col-md-8">
+        <div class="card-body">
+          <h2 class="card-title mb-3 d-flex align-items-center">
+            <img [src]="getKindIcon(pet.kind)" alt="{{ pet.kind }}" class="me-2 kind-icon">
+            {{ pet.name }}
+          </h2>
+
+          <p *ngIf="showLives" class="mb-1"><strong>Lives:</strong> {{ pet.number_of_lives }}</p>
+          <p class="mb-1"><strong>Weight:</strong> {{ pet.weight }} g</p>
+          <p class="mb-1"><strong>Height:</strong> {{ pet.height }} cm</p>
+          <p class="mb-1"><strong>Length:</strong> {{ pet.length }} cm</p>
+          <p class="mb-1"><strong>Health:</strong> <span [ngClass]="getHealthClass(health)"> {{ health }}</span></p>
+          <hr>
+          <p class="card-text"><strong>Description:</strong> {{ pet.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

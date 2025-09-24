@@ -1,0 +1,28 @@
+:root {
+  // Fonts
+  --font-primary: 'Montserrat', sans-serif;
+
+  // Principal colors
+  --color-primary: #0c8b76;
+  --color-secondary: #ee0979;
+  --color-success: #26b747;
+  --color-danger: #f1742b;
+  --color-info: #40acc1;
+  --color-text: #031419;
+  --color-background: #ffffff;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .custom-table .ag-root-wrapper .ag-paging-panel {
+    font-size: 9px;
+    gap: 4%;
+  }
+}
